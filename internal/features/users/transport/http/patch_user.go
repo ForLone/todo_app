@@ -13,9 +13,10 @@ import (
 )
 
 type PatchUserRequest struct {
-	FullName    core_http_types.Nullable[string] `json:"full_name"`
-	PhoneNumber core_http_types.Nullable[string] `json:"phone_number"`
+	FullName    core_http_types.Nullable[string] `json:"full_name"    swaggertype:"string" example:"Ivan Ivanov"`
+	PhoneNumber core_http_types.Nullable[string] `json:"phone_number" swaggertype:"string" example:"+79998887766"`
 }
+
 
 func (r *PatchUserRequest) Validate() error {
 	if r.FullName.Set {
@@ -44,6 +45,25 @@ func (r *PatchUserRequest) Validate() error {
 
 type PatchUserResponse UserDTOResponse
 
+// PatchUser    godoc
+// @Summary     Изменить пользователя
+// @Description Изменить пользователя из БД
+// @Description ### Логика обновления полей (Three-state logic):
+// @Description 1. **Поле не передано**: Поле `phone_number` игнорируется, значение в БД не меняется
+// @Description 2. **Явно передано значение**: `"phone_number":"+79998887766"` - устанавливается новый номер пользователю в БД
+// @Description 3. **Передан null**: `"phone_number":null` - очищает поле `phone_number` в БД
+// @Description Ограничение: `full_name` не может быть выставлен `null`
+// @Tags        users
+// @Accept		json
+// @Produce     json
+// @Param       id path int true "ID пользователя"
+// @Param       request body PatchUserRequest true "Patch тело запроса"
+// @Success     200 {object} GetUserResponse "Успешное изменение пользователей"
+// @Failure     400 {object} core_http_response.ErrorResponse "Bad request"
+// @Failure     404 {object} core_http_response.ErrorResponse "Not found"
+// @Failure     409 {object} core_http_response.ErrorResponse "Conflict"
+// @Failure     500 {object} core_http_response.ErrorResponse "Internal server error"
+// @Router      /users/{id} [patch]
 func (h *UsersHttpHandler) PatchUser(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	log := core_logger.FromContext(ctx)
@@ -56,7 +76,7 @@ func (h *UsersHttpHandler) PatchUser(w http.ResponseWriter, r *http.Request) {
 	}
 
 	var patchStruct PatchUserRequest
-	if err := core_http_request.DecodeAndValidateRequest(r, patchStruct); err != nil {
+	if err := core_http_request.DecodeAndValidateRequest(r, &patchStruct); err != nil {
 		responseHandler.ErrorResponse(err, "failed to Decode and validate HTTP request")
 		return
 	}

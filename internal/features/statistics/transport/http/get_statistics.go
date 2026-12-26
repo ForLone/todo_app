@@ -12,12 +12,25 @@ import (
 )
 
 type GetStatisticsResponse struct {
-	TasksCreated               int      `json:"tasks_created"`
-	TasksCompleted             int      `json:"tasks_completed"`
-	TasksCompletedRate         *float64 `json:"tasks_completed_rate"`
-	TasksAverageCompletionTime *string  `json:"tasks_average_completion_time"`
+	TasksCreated               int      `json:"tasks_created"                 example:"4"`
+	TasksCompleted             int      `json:"tasks_completed"               example:"1"`
+	TasksCompletedRate         *float64 `json:"tasks_completed_rate"          example:"25.0"`
+	TasksAverageCompletionTime *string  `json:"tasks_average_completion_time" example:"9m42.2s"`
 }
 
+// GetStatistics   godoc
+// @Summary        Получить статистику
+// @Description    Получение статистику задач пользователей из БД
+// @Tags           statistics
+// @Produce        json
+// @Param          user_id query int false "Фильтрация по ID пользователя"
+// @Param          from query int false "Начало промежутка рассмотрения статистики(включительно), формат YYYY-MM-DD"
+// @Param          to query int false "Конец промежутка рассмотрения статистики(не включительно), формат YYYY-MM-DD"
+// @Success        200 {object} GetStatisticsResponse "Успешное получение статистики задач пользователей(пользователя)"
+// @Failure        400 {object} core_http_response.ErrorResponse "Bad request"
+// @Failure        404 {object} core_http_response.ErrorResponse "Not found"
+// @Failure        500 {object} core_http_response.ErrorResponse "Internal server error"
+// @Router         /statistics [get]
 func (h *StatisticsHTTPHandler) GetStatistics(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	log := core_logger.FromContext(ctx)

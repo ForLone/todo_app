@@ -13,9 +13,9 @@ import (
 )
 
 type PatchTaskRequest struct {
-	Title       core_http_types.Nullable[string] `json:"title"`
-	Description core_http_types.Nullable[string] `json:"description"`
-	Completed   core_http_types.Nullable[bool]   `json:"completed"`
+	Title       core_http_types.Nullable[string] `json:"title"       swaggertype:"string" example:"Домашка"`
+	Description core_http_types.Nullable[string] `json:"description" swaggertype:"string" example:"Сделать домашку"`
+	Completed   core_http_types.Nullable[bool]   `json:"completed"   swaggertype:"string" example:"false"`
 }
 
 func (t *PatchTaskRequest) Validate() error {
@@ -46,6 +46,25 @@ func (t *PatchTaskRequest) Validate() error {
 
 type PatchTaskResponse TaskDTOResponse
 
+// DeleteTask   godoc
+// @Summary     Изменить задачу
+// @Description Изменить задачу в БД
+// @Description ### Логика обновления полей(Three-State logic)
+// @Description 1: **Поле не передано**: Поле `description` игнорируется, значение в БД не меняется
+// @Description 2. **Явно передано значение**: `"description":"Утром в 7 утра сделаю зарядку"` - устанавливается новое описание задачи в БД
+// @Description 3. **Передан null**: `"description":null` - очищает поле `description` в БД
+// @Description Ограничение: `title` и `completed` не может быть выставлен `null`
+// @Tags        tasks
+// @Accepts 	json
+// @Produce     json
+// @Param       id path int true "ID задачи"
+// @Param       request body PatchTaskRequest true "PatchTask тело запроса"
+// @Success     200 {object} PatchTaskResponse "Успешное изменение задачи"
+// @Failure     400 {object} core_http_response.ErrorResponse "Bad request"
+// @Failure     404 {object} core_http_response.ErrorResponse "Not Found"
+// @Failure     409 {object} core_http_response.ErrorResponse "Conflict"
+// @Failure     500 {object} core_http_response.ErrorResponse "Internal server error"
+// @Router      /tasks/{id} [patch]
 func (h *TaskHTTPHandler) PatchTask(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	log := core_logger.FromContext(ctx)

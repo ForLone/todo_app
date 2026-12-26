@@ -15,6 +15,7 @@ func (s *StatisticsService) GetStatistics(
 	from *time.Time,
 	to *time.Time,
 ) (domain.Statistics, error) {
+	
 	if from != nil && to != nil {
 		if to.Before(*from) || to.Equal(*from) {
 			return domain.Statistics{}, fmt.Errorf(
@@ -23,11 +24,20 @@ func (s *StatisticsService) GetStatistics(
 			)
 		}
 	}
+
+	if userID != nil{
+		if err := s.statisticsRepository.UserExists(ctx, *userID); err != nil{
+			return domain.Statistics{}, fmt.Errorf("get user from repository: %w", err)
+		}
+	}
+
 	tasks, err := s.statisticsRepository.GetTasks(ctx, userID, from, to)
 	if err != nil {
 		return domain.Statistics{}, fmt.Errorf("get tasks from repository: %w", err)
 	}
+
 	statistics := calcStatistics(tasks)
+	
 	return statistics, nil
 }
 

@@ -28,15 +28,15 @@ func (r *StatisticsRepository) GetTasks(
 	conditions := []string{}
 	if userID != nil {
 		conditions = append(conditions, fmt.Sprintf("author_user_id=$%d", len(args)+1))
-		args = append(args, userID)
+		args = append(args, *userID)
 	}
 	if from != nil {
 		conditions = append(conditions, fmt.Sprintf("created_at>=$%d", len(args)+1))
-		args = append(args, from)
+		args = append(args, *from)
 	}
 	if to != nil {
 		conditions = append(conditions, fmt.Sprintf("created_at<$%d", len(args)+1))
-		args = append(args, to)
+		args = append(args, *to)
 	}
 	if len(conditions) > 0 {
 		queryBuilder.WriteString(" WHERE ")
@@ -48,7 +48,9 @@ func (r *StatisticsRepository) GetTasks(
 		return nil, fmt.Errorf("select tasks: %w", err)
 	}
 	defer rows.Close()
+
 	var tasksModels []TaskModel
+	
 	for rows.Next() {
 		var taskModel TaskModel
 		err := taskModel.Scan(rows)

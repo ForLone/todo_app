@@ -9,11 +9,11 @@ import (
 	core_http_server "github.com/ForLone/practice_more/internal/core/transport/http/server"
 )
 
-type StatisticsHTTPHandler struct{
+type StatisticsHTTPHandler struct {
 	statisticsService StatisticsService
 }
 
-type StatisticsService interface{
+type StatisticsService interface {
 	GetStatistics(
 		ctx context.Context,
 		userID *int,
@@ -22,17 +22,17 @@ type StatisticsService interface{
 	) (domain.Statistics, error)
 }
 
-func NewStatisticsHTTPHandler(statisticsService StatisticsService) *StatisticsHTTPHandler{
+func NewStatisticsHTTPHandler(statisticsService StatisticsService) *StatisticsHTTPHandler {
 	return &StatisticsHTTPHandler{
 		statisticsService: statisticsService,
 	}
 }
 
-func (h *StatisticsHTTPHandler) Routes() []core_http_server.Route{
+func (h *StatisticsHTTPHandler) Routes() []core_http_server.Route {
 	return []core_http_server.Route{
 		{
-			Method: http.MethodGet,
-			Path: "/statistics",
+			Method:  http.MethodGet,
+			Path:    "/statistics",
 			Handler: h.GetStatistics,
 		},
 	}

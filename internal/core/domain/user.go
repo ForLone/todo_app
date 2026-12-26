@@ -46,9 +46,9 @@ func (u *User) Validate()error{
 		return fmt.Errorf("invalid `FullName` length: %d: %w", fullNameLength, core_errors.ErrInvalidArgument)
 	}
 	if u.PhoneNumber != nil{
-		phoneNumberLenth := len([]rune(*u.PhoneNumber))
-		if phoneNumberLenth < 10 || phoneNumberLenth > 15{
-			return fmt.Errorf("invalid `PhoneNumber` length: %d: %w", phoneNumberLenth, core_errors.ErrInvalidArgument)
+		phoneNumberLength := len([]rune(*u.PhoneNumber))
+		if phoneNumberLength < 10 || phoneNumberLength > 15{
+			return fmt.Errorf("invalid `PhoneNumber` length: %d: %w", phoneNumberLength, core_errors.ErrInvalidArgument)
 		}
 		re := regexp.MustCompile(`^\+[0-9]+$`)
 		if !re.MatchString(*u.PhoneNumber){

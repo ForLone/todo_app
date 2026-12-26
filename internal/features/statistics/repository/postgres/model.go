@@ -54,3 +54,19 @@ func taskDomainsFromModels(taskModels []TaskModel) []domain.Task {
 	}
 	return domains
 }
+
+type UserModel struct{
+	ID int
+	Version int
+	FullName string
+	PhoneNumber *string
+}
+
+func (m *UserModel) Scan(row core_postgres_pool.Row) error {
+	return row.Scan(
+		&m.ID,
+		&m.Version,
+		&m.FullName,
+		&m.PhoneNumber,
+	)
+}

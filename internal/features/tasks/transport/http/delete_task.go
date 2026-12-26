@@ -8,7 +8,16 @@ import (
 	core_http_response "github.com/ForLone/practice_more/internal/core/transport/http/response"
 )
 
-
+// DeleteTask   godoc
+// @Summary     Удалить задачу
+// @Description Удалить задачу в БД
+// @Tags        tasks
+// @Param       id path int true "ID задачи"
+// @Success     204
+// @Failure     400 {object} core_http_response.ErrorResponse "Bad request"
+// @Failure     404 {object} core_http_response.ErrorResponse "Not Found"
+// @Failure     500 {object} core_http_response.ErrorResponse "Internal server error"
+// @Router      /tasks/{id} [delete]
 func (h *TaskHTTPHandler)DeleteTask(w http.ResponseWriter, r *http.Request){
 	ctx := r.Context()
 	log := core_logger.FromContext(ctx)
