@@ -18,9 +18,13 @@ type StatisticsRepository interface{
 		from *time.Time,
 		to *time.Time,
 	)([]domain.Task, error)
+	UserExists(
+		ctx context.Context, 
+		id int,
+	) (error)
 }
 
-func NewStattisticsService(
+func NewStatisticsService(
 	statisticsRepository StatisticsRepository,
 ) *StatisticsService{
 	return &StatisticsService{

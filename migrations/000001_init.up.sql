@@ -2,8 +2,8 @@ CREATE SCHEMA todoapp;
 
 CREATE TABLE IF NOT EXISTS todoapp.users (
     id          SERIAL                  PRIMARY KEY,
-    version     BIGINT         NOT NULL DEFAULT 1,
-    full_name   VARCHAR(100)   NOT NULL CHECK (char_length(full_name) BETWEEN 3 AND 100),
+    version     BIGINT            NOT NULL DEFAULT 1,
+    full_name   VARCHAR(100)      NOT NULL CHECK (char_length(full_name) BETWEEN 3 AND 100),
     phone_number VARCHAR(15)            CHECK (
         phone_number ~ '^\+[0-9]+$'
         AND
@@ -25,6 +25,6 @@ CREATE TABLE IF NOT EXISTS todoapp.tasks(
         (completed=TRUE AND completed_at IS NOT NULL AND completed_at >= created_at)
     ),
 
-    author_user_id INTEGER        NOT NULL REFERENCES todoapp.users(id)
+    author_user_id INTEGER        NOT NULL REFERENCES todoapp.users(id) ON DELETE CASCADE
 );
 

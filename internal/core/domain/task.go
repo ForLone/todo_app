@@ -2,6 +2,7 @@ package domain
 
 import (
 	"fmt"
+	"strings"
 	"time"
 
 	core_errors "github.com/ForLone/practice_more/internal/core/errors"
@@ -71,10 +72,16 @@ func (t *Task) Validate()error{
 	if titleLen < 1 || titleLen > 1000 {
 		return fmt.Errorf("invalid 'title' length = %d; %w", titleLen, core_errors.ErrInvalidArgument)
 	}
+	if strings.TrimSpace(t.Title) == ""{
+		return fmt.Errorf("'title' cant be with only spaces: %w", core_errors.ErrInvalidArgument)
+	}
 	if t.Description != nil{
 		descriptionLen := len([]rune(*t.Description))
 		if descriptionLen < 1 || descriptionLen > 1000 {
 			return fmt.Errorf("invalid 'description' length = %d; %w", descriptionLen, core_errors.ErrInvalidArgument)
+		}
+		if strings.TrimSpace(*t.Description) == ""{
+			return fmt.Errorf("'description' cant be with only spaces: %w", core_errors.ErrInvalidArgument)
 		}
 	}
 	if t.Completed{

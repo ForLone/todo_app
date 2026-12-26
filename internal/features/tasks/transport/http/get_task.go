@@ -10,6 +10,17 @@ import (
 
 type GetTaskResponse TaskDTOResponse
 
+// DeleteTask   godoc
+// @Summary     Получить задачу
+// @Description Получить задачу из БД
+// @Tags        tasks
+// @Produce     json
+// @Param       id path int true "ID задачи"
+// @Success     200 {object} GetTaskResponse "Успешное получение задачи"
+// @Failure     400 {object} core_http_response.ErrorResponse "Bad request"
+// @Failure     404 {object} core_http_response.ErrorResponse "Not Found"
+// @Failure     500 {object} core_http_response.ErrorResponse "Internal server error"
+// @Router      /tasks/{id} [get]
 func (h *TaskHTTPHandler) GetTask(w http.ResponseWriter, r *http.Request){
 	ctx := r.Context()
 	log := core_logger.FromContext(ctx)
