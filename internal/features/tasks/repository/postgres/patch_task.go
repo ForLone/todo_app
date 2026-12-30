@@ -46,7 +46,7 @@ func (r *TaskRepository) PatchTask(ctx context.Context, task_id int, task domain
 	
 	if err := model.Scan(row); err != nil {
 		if errors.Is(core_postgres_pool.ErrNoRows, err) {
-			return domain.Task{}, fmt.Errorf("task with id ='%d' concurently accessed: %w", task_id, core_errors.ErrNotFound)
+			return domain.Task{}, fmt.Errorf("task with id ='%d' concurrently accessed: %w", task_id, core_errors.ErrNotFound)
 		}
 		return domain.Task{}, fmt.Errorf("scan error: %w", err)
 	}
